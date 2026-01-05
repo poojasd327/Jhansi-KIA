@@ -1,0 +1,536 @@
+/* EMI Calculator - Styled like Contact Form */
+.emi-calculator-container {
+  padding: 2rem 1rem;
+  background: #f8f9fa;
+  color: #333;
+  min-height: 100vh;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+}
+
+.emi-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.emi-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.emi-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+.emi-subtitle {
+  font-size: 1rem;
+  color: #666;
+  font-weight: 300;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Main Content - Form and Image side by side */
+.emi-main-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 992px) {
+  .emi-main-content {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+  }
+}
+
+/* Left side - Form Section */
+.emi-form-section {
+  width: 100%;
+}
+
+.emi-form-container {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+}
+
+.emi-form-card {
+  padding: 2rem;
+}
+
+/* Form Styling */
+.emi-form {
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-row.full-width {
+  display: block;
+}
+
+.form-row.button-row {
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .form-row.button-row {
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.form-group.full-width {
+  width: 100%;
+}
+
+/* Form Labels */
+.form-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #333333 !important;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Form Inputs */
+.form-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background: #fff;
+  border: 1px solid #ddd;
+  color: #333;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  display: block;
+  border-radius: 0;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #c50c20;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(197, 12, 32, 0.1);
+}
+
+.form-input.readonly {
+  background-color: #f8f9fa;
+  cursor: not-allowed;
+  color: #666;
+  font-weight: 500;
+}
+
+/* Range Slider Styling */
+.range-slider-input {
+  width: 100%;
+  height: 6px;
+  background: #ddd;
+  border-radius: 3px;
+  outline: none;
+  -webkit-appearance: none;
+  margin-top: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.range-slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #c50c20;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.range-slider-input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: #c50c20;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.slider-limits {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  color: #666;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Buttons */
+.submit-btn {
+  background: #c50c20;
+  color: white;
+  border: none;
+  padding: 0.9rem 2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  width: 100%;
+  text-transform: uppercase;
+}
+
+.submit-btn:hover {
+  background: #a50a1a;
+  transform: translateY(-2px);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.reset-btn {
+  background: #333;
+}
+
+.reset-btn:hover {
+  background: #222;
+}
+
+/* Results Display */
+.result-display {
+  text-align: center;
+  padding: 2rem;
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  margin-top: 1rem;
+}
+
+.result-label {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #666;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.result-amount {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #c50c20;
+  margin: 0.5rem 0;
+  line-height: 1.2;
+}
+
+.result-hint {
+  font-size: 0.875rem;
+  color: #999;
+  margin-top: 0.5rem;
+}
+
+/* Loan Breakdown */
+.loan-breakdown {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.breakdown-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #c50c20;
+}
+
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .breakdown-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.breakdown-item {
+  background: #f8f9fa;
+  padding: 1.25rem;
+  border-left: 3px solid #c50c20;
+  height: 100%;
+}
+
+.breakdown-label {
+  font-size: 0.75rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.breakdown-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+  line-height: 1.2;
+}
+
+.breakdown-value.highlight {
+  color: #c50c20;
+}
+
+/* Right side - Image Section */
+.emi-image-section {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.image-container {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  padding: 1rem;
+}
+
+.emi-illustration {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Tips Section - Separate 100% width section */
+.emi-tips-section {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  margin-top: 3rem;
+  padding: 2rem 1rem;
+}
+
+.tips-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tips-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.tips-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.5rem;
+}
+
+.tips-subtitle {
+  font-size: 1rem;
+  color: #666;
+  font-weight: 300;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .tips-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tips-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.tip-item {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border: 1px solid #e0e0e0;
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.tip-item:hover {
+  border-color: #c50c20;
+  transform: translateY(-5px);
+}
+
+.tip-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #c50c20;
+  margin-bottom: 1rem;
+  opacity: 0.3;
+}
+
+.tip-content h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.8rem;
+  line-height: 1.3;
+}
+
+.tip-content p {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .emi-calculator-container {
+    padding: 1.5rem 0.8rem;
+  }
+
+  .emi-title {
+    font-size: 2rem;
+  }
+
+  .emi-form-card {
+    padding: 1.5rem;
+  }
+
+  .result-amount {
+    font-size: 2.5rem;
+  }
+
+  .form-row {
+    margin-bottom: 1.25rem;
+  }
+  
+  .form-row.button-row {
+    flex-direction: row;
+  }
+  
+  .emi-main-content {
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .image-container {
+    padding: 0.5rem;
+  }
+  
+  .emi-tips-section {
+    margin-top: 2rem;
+    padding: 1.5rem 0.8rem;
+  }
+  
+  .tips-title {
+    font-size: 1.8rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 991px) {
+  .emi-main-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .emi-image-section {
+    order: -1;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+/* For very small mobile devices */
+@media (max-width: 480px) {
+  .emi-title {
+    font-size: 1.8rem;
+  }
+
+  .result-amount {
+    font-size: 2rem;
+  }
+
+  .submit-btn {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .form-row.button-row {
+    flex-direction: column;
+  }
+  
+  .breakdown-value {
+    font-size: 1.25rem;
+  }
+  
+  .tip-item {
+    padding: 1.25rem;
+  }
+  
+  .tip-number {
+    font-size: 1.5rem;
+  }
+  
+  .tip-content h4 {
+    font-size: 1rem;
+  }
+}

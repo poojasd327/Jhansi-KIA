@@ -1,0 +1,610 @@
+/* Location Page - Clean Black & White Theme */
+.jansi-location-page {
+  background: #ffffff;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding-bottom: 40px;
+}
+
+.jansi-location-container-xl {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.jansi-location-header {
+  background: #000000;
+  color: white;
+  padding: 40px 0;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.jansi-page-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.jansi-page-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  font-weight: 300;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Main Layout - 30/70 Split */
+.jansi-location-layout {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  gap: 30px;
+  min-height: 700px;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .jansi-location-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* LEFT SIDE - 30% - Locations Container */
+.jansi-locations-side {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.jansi-locations-container {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  height: 100%;
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e0e0e0;
+}
+
+.jansi-section-title {
+  color: #000000;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #000000;
+  flex-shrink: 0;
+}
+
+.jansi-section-subtitle {
+  color: #666666;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+/* Locations Grid - NO SCROLLBAR, ONE BY ONE */
+.jansi-locations-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 1;
+  padding: 0;
+}
+
+/* Hide scrollbar completely */
+.jansi-locations-grid {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.jansi-locations-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* Location Card - SMALL IMAGE ON LEFT, INFO ON RIGHT */
+.jansi-location-card {
+  background: #ffffff;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid #e0e0e0;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.jansi-location-card:hover {
+  transform: translateY(-3px);
+  border-color: #b0b0b0;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.jansi-location-card.jansi-active {
+  border-color: #000000;
+  background: #f8f8f8;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* Small image on left - NO SALES & SERVICE BADGE */
+.jansi-card-image-small {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.jansi-card-image-small img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.2);
+  transition: filter 0.3s ease;
+}
+
+.jansi-location-card:hover .jansi-card-image-small img {
+  filter: grayscale(50%) contrast(1.2);
+}
+
+.jansi-location-card.jansi-active .jansi-card-image-small img {
+  filter: grayscale(0%) contrast(1.2);
+}
+
+/* Content on right */
+.jansi-card-content-right {
+  flex: 1;
+  min-width: 0;
+}
+
+.jansi-card-title-small {
+  color: #000000;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.jansi-card-details-small {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jansi-detail-row-small {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #555555;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.jansi-detail-row-small .jansi-icon-small {
+  margin-top: 2px;
+  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
+}
+
+.jansi-address-small,
+.jansi-phone-small,
+.jansi-timing-small {
+  margin: 0;
+  line-height: 1.3;
+  font-size: 0.85rem;
+  flex: 1;
+}
+
+/* RIGHT SIDE - 70% - Map Container */
+.jansi-map-side {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.jansi-map-container {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  height: 100%;
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e0e0e0;
+}
+
+.jansi-map-subtitle {
+  color: #666666;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+/* Map Frame - COLORED MAP */
+.jansi-map-frame {
+  position: relative;
+  background: #f8f8f8;
+  border-radius: 10px;
+  height: 500px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #d0d0d0;
+}
+
+.jansi-osm-map {
+  width: 100%;
+  height: 100%;
+  border: none;
+  position: relative;
+  z-index: 1;
+}
+
+/* Location Info Overlay on Map (Like Before) */
+.jansi-map-overlay-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Info Window - ON THE MAP LIKE BEFORE */
+.jansi-map-info-window {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 10px;
+  padding: 20px;
+  width: 300px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+  border: 2px solid #000000;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.jansi-info-window-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.jansi-info-window-title {
+  color: #000000;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0;
+  flex: 1;
+  line-height: 1.3;
+}
+
+.jansi-info-window-type {
+  background: #000000;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-left: 10px;
+  white-space: nowrap;
+}
+
+.jansi-info-window-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jansi-info-window-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.jansi-info-window-row .jansi-info-icon {
+  color: #000000;
+  margin-top: 2px;
+  flex-shrink: 0;
+  width: 18px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.jansi-info-window-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333333;
+  min-width: 70px;
+  line-height: 1.4;
+}
+
+.jansi-info-window-value {
+  font-size: 0.9rem;
+  color: #000000;
+  margin: 0;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.jansi-info-window-phone {
+  color: #000000;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.jansi-info-window-phone:hover {
+  text-decoration: underline;
+}
+
+.jansi-info-window-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.jansi-info-window-btn {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  min-height: 42px;
+}
+
+.jansi-info-call-btn {
+  background: #000000;
+  color: white;
+  border: 2px solid #000000;
+}
+
+.jansi-info-call-btn:hover {
+  background: #333333;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.jansi-info-directions-btn {
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+.jansi-info-directions-btn:hover {
+  background: #000000;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.jansi-map-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: #f8f8f8;
+  color: #666666;
+  font-size: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.jansi-loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e0e0e0;
+  border-top: 3px solid #000000;
+  border-radius: 50%;
+  animation: jansi-spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes jansi-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .jansi-card-image-small {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .jansi-card-title-small {
+    font-size: 0.95rem;
+  }
+  
+  .jansi-map-frame {
+    height: 450px;
+  }
+  
+  .jansi-map-info-window {
+    width: 280px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .jansi-location-layout {
+    min-height: auto;
+  }
+  
+  .jansi-locations-container,
+  .jansi-map-container {
+    min-height: auto;
+    height: auto;
+  }
+  
+  .jansi-map-frame {
+    height: 400px;
+  }
+  
+  .jansi-map-info-window {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .jansi-location-layout {
+    gap: 30px;
+  }
+  
+  .jansi-page-title {
+    font-size: 2rem;
+  }
+  
+  .jansi-page-subtitle {
+    font-size: 1rem;
+  }
+  
+  .jansi-locations-container,
+  .jansi-map-container {
+    padding: 20px;
+  }
+  
+  .jansi-section-title {
+    font-size: 1.4rem;
+  }
+  
+  .jansi-card-image-small {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .jansi-map-frame {
+    height: 350px;
+  }
+  
+  .jansi-map-info-window {
+    width: 260px;
+    padding: 18px;
+  }
+  
+  .jansi-info-window-actions {
+    flex-direction: column;
+  }
+  
+  .jansi-info-window-btn {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .jansi-page-title {
+    font-size: 1.6rem;
+  }
+  
+  .jansi-page-subtitle {
+    font-size: 0.9rem;
+  }
+  
+  .jansi-locations-container,
+  .jansi-map-container {
+    padding: 15px;
+  }
+  
+  .jansi-location-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .jansi-card-image-small {
+    width: 100%;
+    height: 100px;
+  }
+  
+  .jansi-map-frame {
+    height: 300px;
+  }
+  
+  .jansi-map-info-window {
+    width: 240px;
+    padding: 15px;
+  }
+  
+  .jansi-info-window-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .jansi-info-window-type {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+}
+
+/* Accessibility */
+/* button:focus,
+a:focus,
+.jansi-location-card:focus {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+} */
+/* Add to your location.css file */
+
+/* Blue pin indicator */
+.jansi-pin-indicator {
+  flex-shrink: 0;
+  transition: color 0.3s ease;
+  opacity: 0.7;
+}
+
+.jansi-location-card.jansi-active .jansi-pin-indicator {
+  opacity: 1;
+  animation: jansi-pin-pulse 2s infinite;
+}
+
+@keyframes jansi-pin-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Alternative: Add a small blue dot next to active location */
+.jansi-location-card.jansi-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  background-color: #0b8ef1;
+  border-radius: 50%;
+  animation: jansi-dot-pulse 2s infinite;
+}
+
+@keyframes jansi-dot-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(11, 142, 241, 0.7); }
+  70% { box-shadow: 0 0 0 6px rgba(11, 142, 241, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(11, 142, 241, 0); }
+}

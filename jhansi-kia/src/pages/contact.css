@@ -1,0 +1,456 @@
+
+/* Contact Page Styles - Matches Service.css styling */
+.contact-container {
+  padding: 2rem 1rem;
+  background: #f8f9fa;
+  color: #333;
+  min-height: 100vh;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+}
+
+.contact-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px; /* Added side padding */
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  animation: contactFadeIn 0.8s ease-out;
+}
+
+.contact-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+.contact-subtitle {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 300;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Form Container - With side margins */
+.contact-form-container {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+  margin: 0 350px; /* Added 350px side margins */
+}
+
+.contact-form-card {
+  padding: 1.5rem;
+}
+
+/* Form Styling */
+.contact-form {
+  width: 100%;
+}
+
+.contact-form-row {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 25px; /* 25px gap between rows */
+}
+
+.contact-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Form Labels */
+.contact-form-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #333333 !important;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Row 1: Title (round buttons) 20% + Name 80% */
+.contact-form-row:first-child .contact-title-group {
+  flex: 0 0 20%;
+}
+
+.contact-form-row:first-child .contact-name-group {
+  flex: 0 0 calc(80% - 0.8rem);
+}
+
+/* Row 2: Email 50% + Mobile 50% */
+.contact-form-row:nth-child(2) .contact-form-group {
+  flex: 0 0 calc(50% - 0.4rem);
+  min-width: 0;
+}
+
+/* Row 3: Location 50% + Enquiry Type 50% */
+.contact-form-row:nth-child(3) .contact-form-group {
+  flex: 0 0 calc(50% - 0.4rem);
+  min-width: 0;
+}
+
+/* Message row: 100% width in desktop */
+.contact-message-full-width {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+}
+
+/* Submit row: 100% */
+.contact-submit-row {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.contact-submit-row .contact-form-group {
+  flex: 0 0 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Title Radio Buttons */
+.contact-title-radio-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-radio-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.2rem;
+}
+
+.contact-radio-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0.4rem 0.8rem;
+  gap: 10px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.contact-radio-label:hover {
+  background: #fff;
+}
+
+.contact-selected {
+  color: white;
+}
+
+.contact-radio-input {
+  display: none;
+}
+
+.contact-radio-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.contact-selected .contact-radio-text {
+  color: #333333;
+  font-weight: 600;
+}
+
+/* Form Inputs */
+.contact-form-group input,
+.contact-form-group select,
+.contact-form-group textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  background: #fff;
+  border: 1px solid #ddd;
+  color: #333;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.contact-form-group input:focus,
+.contact-form-group select:focus,
+.contact-form-group textarea:focus {
+  outline: none;
+  border-color: #c50c20;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.1);
+}
+
+.contact-form-group input::placeholder,
+.contact-form-group textarea::placeholder {
+  color: #999;
+}
+
+.contact-form-group input,
+.contact-form-group select,
+.contact-form-group textarea {
+  border-radius: 0;
+}
+
+/* Select styling */
+.contact-form-select {
+  appearance: none;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23333' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E")
+    no-repeat right 0.8rem center;
+  background-size: 10px;
+  padding-right: 2rem;
+  cursor: pointer;
+}
+
+/* Textarea - Full width */
+.contact-form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  width: 100%;
+}
+
+/* Submit Button */
+.contact-submit-btn {
+  background: #c50c20;
+  color: white;
+  border: none;
+  padding: 0.8rem 2.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  width: auto;
+}
+
+.contact-submit-btn:hover {
+  background: #cc0000;
+  transform: translateY(-1px);
+}
+
+.contact-submit-btn:active {
+  transform: translateY(0);
+}
+
+.contact-submit-arrow {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.contact-submit-btn:hover .contact-submit-arrow {
+  transform: translateX(3px);
+}
+
+/* Animations */
+@keyframes contactFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design - Desktop margins */
+@media (min-width: 1200px) {
+  .contact-form-container {
+    margin: 0 350px;
+  }
+}
+
+@media (max-width: 1800px) {
+  .contact-form-container {
+    margin: 0 250px;
+  }
+}
+
+@media (max-width: 1600px) {
+  .contact-form-container {
+    margin: 0 150px;
+  }
+}
+
+@media (max-width: 1400px) {
+  .contact-form-container {
+    margin: 0 100px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .contact-form-container {
+    margin: 0 50px;
+  }
+}
+
+/* For tablets and smaller desktops */
+@media (max-width: 1024px) {
+  .contact-form-container {
+    margin: 0 30px;
+  }
+  
+  .contact-form-row {
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 20px; /* Slightly smaller gap on tablets */
+  }
+
+  .contact-form-row:first-child {
+    flex-direction: row !important;
+    gap: 0.8rem;
+  }
+
+  /* Keep 20%/80% on tablets for first row */
+  .contact-form-row:first-child .contact-title-group {
+    flex: 0 0 20% !important;
+    width: 20% !important;
+  }
+
+  .contact-form-row:first-child .contact-name-group {
+    flex: 0 0 calc(80% - 0.8rem) !important;
+    width: calc(80% - 0.8rem) !important;
+  }
+
+  /* Row 2 and 3: Full width on tablets */
+  .contact-form-row:nth-child(2) .contact-form-group,
+  .contact-form-row:nth-child(3) .contact-form-group {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+  }
+
+  .contact-radio-buttons {
+    justify-content: flex-start;
+    margin-top: 1.8rem;
+    gap: 0.5rem;
+  }
+}
+
+/* For mobile phones */
+@media (max-width: 768px) {
+  .contact-container {
+    padding: 1.5rem 0.8rem;
+  }
+
+  .contact-form-container {
+    margin: 0;
+  }
+
+  .contact-title {
+    font-size: 1.8rem;
+  }
+
+  .contact-form-card {
+    padding: 1rem;
+  }
+
+  .contact-form-row {
+    margin-bottom: 20px; /* Maintain gap on mobile */
+  }
+
+  /* Keep first row as row on mobile */
+  .contact-form-row:first-child {
+    flex-direction: row !important;
+    gap: 0.8rem;
+  }
+
+  /* Adjust widths for better mobile display */
+  .contact-form-row:first-child .contact-title-group {
+    flex: 0 0 30% !important;
+    width: 30% !important;
+  }
+
+  .contact-form-row:first-child .contact-name-group {
+    flex: 0 0 calc(70% - 0.8rem) !important;
+    width: calc(70% - 0.8rem) !important;
+  }
+
+  /* Adjust radio buttons for mobile */
+  .contact-radio-buttons {
+    margin-top: 1.8rem;
+    gap: 0.3rem;
+    justify-content: space-around;
+  }
+
+  .contact-radio-label {
+    padding: 0.3rem 0.5rem;
+    gap: 5px;
+    justify-content: center;
+  }
+
+  .contact-radio-text {
+    font-size: 0.8rem;
+  }
+}
+
+/* For very small mobile devices */
+@media (max-width: 480px) {
+  .contact-title {
+    font-size: 1.5rem;
+  }
+
+  .contact-radio-buttons {
+    gap: 0.2rem;
+  }
+
+  .contact-radio-label {
+    padding: 0.3rem 0.4rem;
+    gap: 3px;
+    justify-content: center;
+  }
+
+  .contact-radio-text {
+    font-size: 0.75rem;
+  }
+
+  .contact-submit-btn {
+    padding: 0.7rem 1.5rem;
+    width: 100%;
+  }
+
+  .contact-form-group {
+    margin-bottom: 0px !important;
+  }
+
+  /* Further adjust first row for very small screens */
+  .contact-form-row:first-child .contact-title-group {
+    flex: 0 0 35% !important;
+    width: 35% !important;
+  }
+
+  .contact-form-row:first-child .contact-name-group {
+    flex: 0 0 calc(65% - 0.8rem) !important;
+    width: calc(65% - 0.8rem) !important;
+  }
+}
+
+/* For extremely small screens (iPhone SE, etc.) */
+@media (max-width: 360px) {
+  .contact-form-row:first-child .contact-title-group {
+    flex: 0 0 40% !important;
+    width: 40% !important;
+  }
+
+  .contact-form-row:first-child .contact-name-group {
+    flex: 0 0 calc(60% - 0.8rem) !important;
+    width: calc(60% - 0.8rem) !important;
+  }
+
+  .contact-radio-label {
+    padding: 0.2rem 0.3rem;
+  }
+
+  .contact-radio-text {
+    font-size: 0.7rem;
+  }
+}

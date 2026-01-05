@@ -1,0 +1,426 @@
+/* Career.css - Fixed Radio Buttons */
+
+.career-container {
+  padding: 2rem 1rem;
+  background: #f8f9fa;
+  color: #333;
+  min-height: 100vh;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+}
+
+.career-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.career-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.career-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+.career-subtitle {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 300;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Main Content Layout */
+.career-main {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .career-main {
+    flex-direction: column;
+  }
+}
+
+/* Form Section */
+.career-form-section {
+  flex: 1.2;
+}
+
+.career-form-container {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+}
+
+.career-form-card {
+  padding: 2rem;
+}
+
+.career-form {
+  width: 100%;
+}
+
+/* Form Title */
+.form-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #c50c20;
+}
+
+/* Form Rows */
+.form-row {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 25px;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+/* Title and Name Row - Special styling to match Service page */
+.title-name-row {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.title-name-row .radio-group-wrapper {
+  flex: 0 0 20%;
+}
+
+.title-name-row .name-field-wrapper {
+  flex: 0 0 calc(80% - 0.8rem);
+}
+
+/* Fix for mobile view */
+@media (max-width: 768px) {
+  .title-name-row {
+    flex-direction: row;
+  }
+  
+  .title-name-row .radio-group-wrapper {
+    flex: 0 0 35%;
+  }
+  
+  .title-name-row .name-field-wrapper {
+    flex: 0 0 calc(65% - 0.8rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .title-name-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .title-name-row .radio-group-wrapper,
+  .title-name-row .name-field-wrapper {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+}
+
+/* Radio Button Group Styling - Exactly like Service page */
+.radio-group-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.radio-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: 10px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.radio-label:hover {
+  background: #fff;
+}
+
+/* Selected state for radio button */
+.radio-label input[type="radio"]:checked + .radio-text {
+  color: #333333;
+  font-weight: 600;
+}
+
+.radio-label input[type="radio"]:checked {
+  background: #f8f9fa;
+  border: 1px solid #c50c20;
+}
+
+.radio-input {
+  display: none;
+}
+
+.radio-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+}
+
+/* Custom radio button styling to match Service page */
+.radio-custom {
+  display: none; /* Hide custom radio since we're using text-only styling */
+}
+
+/* Fix the selected state */
+.radio-label.selected {
+  background: #f8f9fa;
+  border: 1px solid #c50c20;
+}
+
+.radio-label.selected .radio-text {
+  color: #333333;
+  font-weight: 600;
+}
+
+/* Form Labels */
+.form-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #333333 !important;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Form Inputs */
+.field {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  background: #fff;
+  border: 1px solid #ddd;
+  color: #333;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  display: block;
+  margin-top: 0.2rem;
+  border-radius: 0;
+}
+
+.field:focus {
+  outline: none;
+  border-color: #c50c20;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(197, 12, 32, 0.1);
+}
+
+.field::placeholder {
+  color: #999;
+}
+
+/* File Input */
+.file-input {
+  padding: 0.5rem 0.8rem;
+}
+
+input[type="file"].field::file-selector-button {
+  background: #f8f9fa;
+  border: 1px solid #ddd;
+  color: #333;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0;
+  cursor: pointer;
+  margin-right: 0.8rem;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+input[type="file"].field::file-selector-button:hover {
+  background: #e9ecef;
+}
+
+/* Textarea */
+.textarea-field {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Submit Button */
+.submit-button {
+  background: #c50c20;
+  color: white;
+  border: none;
+  padding: 0.8rem 2.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  width: 100%;
+  text-transform: uppercase;
+}
+
+.submit-button:hover {
+  background: #a50a1a;
+  transform: translateY(-1px);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+}
+
+/* Positions Section */
+.career-positions-section {
+  flex: 1;
+}
+
+.positions-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  padding: 2rem;
+  height: 100%;
+}
+
+.positions-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #c50c20;
+}
+
+.positions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.position-item {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-left: 3px solid #c50c20;
+  transition: all 0.3s ease;
+}
+
+.position-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.position-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.8rem;
+}
+
+.position-info {
+  font-size: 0.875rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .career-container {
+    padding: 1.5rem 0.8rem;
+  }
+
+  .career-title {
+    font-size: 1.8rem;
+  }
+
+  .career-form-card,
+  .positions-card {
+    padding: 1.5rem;
+  }
+
+  .radio-group {
+    margin-top: 1.8rem;
+    gap: 0.5rem;
+  }
+
+  .radio-label {
+    padding: 0.3rem 0.5rem;
+  }
+
+  .radio-text {
+    font-size: 0.8rem;
+  }
+
+  .submit-button {
+    padding: 0.7rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .career-title {
+    font-size: 1.5rem;
+  }
+
+  .radio-group {
+    margin-top: 0;
+    justify-content: flex-start;
+  }
+
+  .radio-label {
+    padding: 0.3rem 0.4rem;
+  }
+
+  .radio-text {
+    font-size: 0.75rem;
+  }
+}
+
+/* Block spacing */
+.block {
+  margin-bottom: 25px;
+}
+
+.block:last-child {
+  margin-bottom: 0;
+}
+
+/* Field wrapper styling */
+.field-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
